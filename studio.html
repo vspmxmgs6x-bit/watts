@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watts · Celebration Studio (Vows, Toasts &amp; Slideshows)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/first-light-favicon-navy.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .studio-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .studio-tab {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font: inherit;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .studio-tab.active {
+      background: var(--navy);
+      color: var(--bg);
+      border-color: var(--navy);
+    }
+    .studio-panel[hidden] { display: none; }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .studio-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .studio-card h2 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Charter", serif;
+      font-size: 25px;
+    }
+    .studio-card p.hint {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .field input, .field select, .field textarea {
+      font: inherit;
+      font-size: 15px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: #FAFBFD;
+      color: var(--navy);
+    }
+    .output-box {
+      background: #F9FBFF;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 240px;
+      white-space: pre-wrap;
+      font-family: Georgia, "Charter", serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--navy);
+    }
+    .slideshow-stage {
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slideshow-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 22px;
+      background: linear-gradient(transparent, rgba(9, 29, 50, 0.86));
+      color: #F4F8FF;
+      font-family: Georgia, "Charter", serif;
+      font-size: 20px;
+    }
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 0 4px;
+    }
+    .thumb {
+      width: 84px;
+      height: 58px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .thumb.active { border-color: var(--gold); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .keepsake-preview {
+      background: #FCF9F0;
+      border: 2px solid var(--navy);
+      border-top: 6px solid var(--gold);
+      border-bottom: 6px solid var(--gold);
+      border-radius: 8px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .keepsake-preview h3 {
+      margin: 12px 0 6px;
+      font-family: Georgia, "Charter", serif;
+      font-size: 30px;
+      color: var(--navy);
+    }
+    .keepsake-preview .k-sub {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8A6522;
+    }
+    .keepsake-preview .k-items {
+      margin: 22px auto 0;
+      max-width: 420px;
+      font-family: Georgia, "Charter", serif;
+      font-size: 17px;
+      line-height: 1.8;
+      white-space: pre-line;
+      color: #243A52;
+    }
+    @media (max-width: 920px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .studio-tabs, .studio-controls { display: none !important; }
+      .studio-grid { grid-template-columns: 1fr; }
+      .studio-card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/first-light-wordmark-navy.svg" alt="Watts" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Browse Services</a>
+        <a href="builder.html">Party Chat &amp; Vendors</a>
+        <a class="btn btn-gold" href="builder.html?sort=cheapest">Find Cheapest Pros →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 32px;">
+    <div class="sec-head" style="margin-bottom: 18px;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">Free Host Toolkit</div>
+        <h2>Watts Celebration Studio</h2>
+        <p>Create custom vows, milestone toasts, photo slideshows, and printable menus—included free, backed by your human planner.</p>
+      </div>
+    </div>
+
+    <div class="studio-tabs" role="tablist">
+      <button class="studio-tab active" data-tab="vows" type="button">✍️ Vow &amp; Toast Creator</button>
+      <button class="studio-tab" data-tab="slideshow" type="button">🖼️ Photo Slideshow Maker</button>
+      <button class="studio-tab" data-tab="stationery" type="button">🥂 Printable Menu &amp; Program</button>
+    </div>
+
+    <!-- TAB 1: VOW & TOAST CREATOR -->
+    <section class="studio-panel" id="panel-vows">
+      <div class="studio-grid">
+        <div class="studio-card studio-controls">
+          <h2>Vow &amp; Toast Creator</h2>
+          <p class="hint">Works for wedding vows, retirement tributes, 50th birthdays, and graduation speeches.</p>
+
+          <div class="field">
+            <label for="vow-type">Occasion</label>
+            <select id="vow-type">
+              <option value="wedding">Wedding Vows</option>
+              <option value="retirement">Retirement Toast</option>
+              <option value="birthday">Milestone Birthday Toast</option>
+              <option value="graduation">Graduation Remarks</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vow-names">Who is this for? (e.g., Camille &amp; Matt, or Coach Miller)</label>
+            <input id="vow-names" type="text" value="Camille" />
+          </div>
+          <div class="field">
+            <label for="vow-tone">Tone</label>
+            <select id="vow-tone">
+              <option value="warm">Warm &amp; Heartfelt</option>
+              <option value="funny">Lighthearted &amp; Funny</option>
+              <option value="classic">Short &amp; Classic (under 60 sec)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vow-memories">2–3 personal memories or inside jokes</label>
+            <textarea id="vow-memories" rows="3" placeholder="e.g., meeting at West Point, waiting to celebrate debt-free, Sunday coffee walks">meeting at West Point, Sunday morning coffee walks, and celebrating with our favorite people without stress</textarea>
+          </div>
+          <button class="btn btn-primary" id="gen-vow" type="button" style="width:100%;">Generate Draft</button>
+        </div>
+
+        <div class="studio-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+            <strong id="vow-meta" style="color:var(--muted);font-size:14px;">~120 words · ~50 sec read</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline" id="speak-vow" type="button" style="padding:8px 14px;">🔊 Listen Aloud</button>
+              <button class="btn btn-outline" id="copy-vow" type="button" style="padding:8px 14px;">Copy</button>
+              <button class="btn btn-gold" id="dl-vow" type="button" style="padding:8px 14px;">Download .txt</button>
+            </div>
+          </div>
+          <div class="output-box" id="vow-output" contenteditable="true" aria-label="Generated vow or toast"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PHOTO SLIDESHOW MAKER -->
+    <section class="studio-panel" id="panel-slideshow" hidden>
+      <div class="studio-grid">
+        <div class="studio-card studio-controls">
+          <h2>Photo Slideshow Maker</h2>
+          <p class="hint">Upload photos from your camera roll (stays in your browser) or load sample milestone slides to preview.</p>
+
+          <div class="field">
+            <label for="slide-title">Slideshow Title</label>
+            <input id="slide-title" type="text" value="Celebrating Our Favorite Moments" />
+          </div>
+          <div class="field">
+            <label for="slide-files">Add Your Photos (JPG / PNG / WebP)</label>
+            <input id="slide-files" type="file" accept="image/*" multiple />
+          </div>
+          <div class="field">
+            <label for="slide-speed">Slide Pace</label>
+            <select id="slide-speed">
+              <option value="2500">Fast (2.5 sec)</option>
+              <option value="4000" selected>Classic (4 sec)</option>
+              <option value="6000">Slow (6 sec)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="play-slides" type="button" style="flex:1;">▶ Play Slideshow</button>
+            <button class="btn btn-outline" id="load-sample-slides" type="button">Load Samples</button>
+          </div>
+          <div class="field" style="margin-top:16px;">
+            <label for="current-caption">Edit Active Slide Caption</label>
+            <input id="current-caption" type="text" placeholder="Add a caption for the current photo..." />
+          </div>
+        </div>
+
+        <div class="studio-card">
+          <div class="slideshow-stage" id="slideshow-stage">
+            <img id="slide-img" alt="Slideshow frame" />
+            <div class="slide-caption" id="slide-caption"></div>
+          </div>
+          <div class="thumb-strip" id="thumb-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRINTABLE MENU & PROGRAM -->
+    <section class="studio-panel" id="panel-stationery" hidden>
+      <div class="studio-grid">
+        <div class="studio-card studio-controls">
+          <h2>Printable Menu &amp; Program</h2>
+          <p class="hint">Match your table cards and programs to your celebration in seconds—print directly or save as PDF.</p>
+          <div class="field">
+            <label for="card-eyebrow">Top Header</label>
+            <input id="card-eyebrow" type="text" value="PLEASE JOIN US · NEW YORK CITY" />
+          </div>
+          <div class="field">
+            <label for="card-title">Event Title</label>
+            <input id="card-title" type="text" value="A Retirement Toast" />
+          </div>
+          <div class="field">
+            <label for="card-body">Menu / Run-of-Show Lines</label>
+            <textarea id="card-body" rows="5">6:00 PM · Welcome Drinks &amp; Appetizers
+6:45 PM · Family-Style Dinner
+7:30 PM · Toasts &amp; Memory Slideshow
+8:15 PM · Cake, Music &amp; Celebration</textarea>
+          </div>
+          <button class="btn btn-gold" id="print-card" type="button" style="width:100%;">🖨️ Print / Save PDF</button>
+        </div>
+
+        <div class="studio-card">
+          <div class="keepsake-preview">
+            <img src="assets/first-light-mark-navy.svg" height="44" alt="Watts" />
+            <div class="k-sub" id="prev-eyebrow" style="margin-top:14px;">PLEASE JOIN US · NEW YORK CITY</div>
+            <h3 id="prev-title">A Retirement Toast</h3>
+            <div class="k-items" id="prev-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="studio.js"></script>
+</body>
+</html>

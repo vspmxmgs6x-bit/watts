@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watts · Everything for Your Event in One Place</title>
+  <link rel="icon" type="image/svg+xml" href="assets/first-light-favicon-navy.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/first-light-wordmark-navy.svg" alt="Watts" />
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Find Local Pros</a>
+        <a href="studio.html">Vows &amp; Slideshows</a>
+        <a href="#how-it-works">How Watts Works</a>
+        <a href="dashboard.html?start=shop">Shop</a>
+        <a href="dashboard.html">Plan an Event</a>
+        <a class="btn btn-primary" href="builder.html">Open Party Chat →</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">You shine. We bring the watts.</div>
+      <h1>We’re building one place for everything your event needs.</h1>
+      <p class="sub">Tell us what you’re celebrating. Plan the budget, find local pros, and shop supplies and custom details—from balloons and apparel to catering and venues—in one Watts event workspace.</p>
+      <p class="demo-disclosure">Prototype only: vendor names, ratings, prices, and product listings are fictional. Watts has no active vendors yet.</p>
+
+      <form class="search-shell" id="hero-search">
+        <input
+          id="hero-query"
+          type="text"
+          placeholder="Try: 50-guest retirement in Brooklyn under $2,500"
+          aria-label="Describe your celebration"
+        />
+        <select id="hero-borough" aria-label="Borough or area">
+          <option value="All NYC">All NYC</option>
+          <option value="Manhattan">Manhattan</option>
+          <option value="Brooklyn">Brooklyn</option>
+          <option value="Queens">Queens</option>
+          <option value="Bronx">Bronx</option>
+          <option value="Jersey City">Jersey City / Hoboken</option>
+        </select>
+        <button class="btn btn-gold" type="submit">Build My Event Plan →</button>
+      </form>
+
+      <div class="quick-chips">
+        <button class="chip" data-preset="retirement">Retirement Party <span class="price">from $1,850</span></button>
+        <button class="chip" data-preset="retreat">Company Retreat / Offsite <span class="price">from $3,400</span></button>
+        <button class="chip" data-preset="wedding">Wedding Coordination <span class="price">$1,750 flat</span></button>
+        <button class="chip" data-preset="birthday">1st / 50th Birthday <span class="price">from $1,190</span></button>
+        <button class="chip" data-preset="graduation">Graduation Dinner <span class="price">from $1,050</span></button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="services">
+    <div class="sec-head">
+      <h2>Find the people who make it happen</h2>
+      <p>Explore event services here, then carry vendor matches and shop ideas into the same event plan.</p>
+    </div>
+
+    <div class="cat-grid">
+      <a class="cat-card" href="builder.html?cat=Venue&sort=cheapest">
+        <div>
+          <div class="cat-icon">🏛️</div>
+          <h3>Venues &amp; Private Rooms</h3>
+          <p>Lofts, neighborhood halls, and private dining rooms across all five boroughs.</p>
+        </div>
+        <div class="cat-price"><span>From $650 / event</span><span class="badge">Cheapest Picks</span></div>
+      </a>
+
+      <a class="cat-card" href="builder.html?cat=Catering&sort=cheapest">
+        <div>
+          <div class="cat-icon">🍽️</div>
+          <h3>Catering &amp; Food Trucks</h3>
+          <p>Drop-off buffets, taco/food trucks, and family-style dinner packages.</p>
+        </div>
+        <div class="cat-price"><span>From $24 / guest</span><span class="badge">Best Value</span></div>
+      </a>
+
+      <a class="cat-card" href="builder.html?cat=DJ&sort=cheapest">
+        <div>
+          <div class="cat-icon">🎧</div>
+          <h3>DJs &amp; Sound</h3>
+          <p>MC + pro audio setups for receptions, retirements, and milestone parties.</p>
+        </div>
+        <div class="cat-price"><span>From $495 / event</span><span class="badge">Transparent</span></div>
+      </a>
+
+      <a class="cat-card" href="builder.html?cat=Photographer&sort=cheapest">
+        <div>
+          <div class="cat-icon">📸</div>
+          <h3>Photography</h3>
+          <p>Candid event coverage with fast digital gallery delivery.</p>
+        </div>
+        <div class="cat-price"><span>From $550 / event</span><span class="badge">Vetted</span></div>
+      </a>
+
+      <a class="cat-card" href="builder.html?cat=Florist%20%2F%20decor&sort=cheapest">
+        <div>
+          <div class="cat-icon">💐</div>
+          <h3>Florals &amp; Decor</h3>
+          <p>Centerpieces, welcome signage, and milestone table styling.</p>
+        </div>
+        <div class="cat-price"><span>From $390 / event</span><span class="badge">Custom</span></div>
+      </a>
+
+      <a class="cat-card" href="builder.html?cat=Bartending&sort=cheapest">
+        <div>
+          <div class="cat-icon">🥂</div>
+          <h3>Bartending &amp; Toast</h3>
+          <p>Licensed NYC bartenders, mixers, glassware, and champagne toast setup.</p>
+        </div>
+        <div class="cat-price"><span>From $425 / event</span><span class="badge">Flat Rate</span></div>
+      </a>
+
+      <a class="cat-card" href="builder.html?cat=Cake%20%2F%20bakery&sort=cheapest">
+        <div>
+          <div class="cat-icon">🎂</div>
+          <h3>Cakes &amp; Desserts</h3>
+          <p>Custom milestone cakes, cupcakes, and dessert tables delivered.</p>
+        </div>
+        <div class="cat-price"><span>From $220 / event</span><span class="badge">Local</span></div>
+      </a>
+
+      <a class="cat-card" href="builder.html?cat=Planner&sort=cheapest">
+        <div>
+          <div class="cat-icon">⚡</div>
+          <h3>Vetted Watts Planners</h3>
+          <p>Day-of coordination, vendor timelines, and run-of-show guarantee.</p>
+        </div>
+        <div class="cat-price"><span>From $395 flat</span><span class="badge">Guaranteed</span></div>
+      </a>
+    </div>
+  </main>
+
+  <section class="container" id="how-it-works" style="padding-top: 8px;">
+    <div class="value-band">
+      <div>
+        <h3>1. Chat, Don’t Fill Forms</h3>
+        <p>Tell our concierge your vibe, guest count, and target budget in plain English—no 12-field questionnaires.</p>
+      </div>
+      <div>
+        <h3>2. Plan, shop, and book together</h3>
+        <p>Bring local services, event supplies, custom products, and the budget into one event workspace.</p>
+      </div>
+      <div>
+        <h3>3. Real Human Backup</h3>
+        <p>Connect directly with your matched vendors and lock in a vetted Watts planner to run the timeline on event day.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('hero-search');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('hero-query').value.trim();
+      const b = document.getElementById('hero-borough').value;
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (b && b !== 'All NYC') params.set('borough', b);
+      params.set('sort', 'cheapest');
+      window.location.href = 'builder.html?' + params.toString();
+    });
+
+    document.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.preset;
+        const b = document.getElementById('hero-borough').value;
+        const params = new URLSearchParams({ preset, sort: 'cheapest' });
+        if (b && b !== 'All NYC') params.set('borough', b);
+        window.location.href = 'builder.html?' + params.toString();
+      });
+    });
+  </script>
+</body>
+</html>

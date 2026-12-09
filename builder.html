@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watts · Event Builder</title>
+  <link rel="icon" type="image/svg+xml" href="assets/first-light-favicon-navy.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/first-light-wordmark-navy.svg" alt="Watts" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">← Watts</a>
+        <a href="studio.html">Vows &amp; Slideshows</a>
+        <button class="btn btn-gold" id="auto-cheapest-top" type="button">⚡ Build Lowest-Cost Plan</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="builder-layout">
+    <!-- Left: Conversational Party Concierge -->
+    <aside class="chat-panel" aria-label="Watts Party Builder Chat">
+      <div class="chat-header">
+        <div>
+          <strong>Watts Event Concierge</strong>
+          <span>Describe the occasion, your budget, and what you need</span>
+        </div>
+        <img src="assets/first-light-mark-navy-reverse.svg" height="30" alt="" />
+      </div>
+
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-replies" id="chat-replies"></div>
+
+      <form class="chat-input-row" id="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="50th birthday, 50 guests, balloons and a DJ, Brooklyn, under $2,500"
+          autocomplete="off"
+        />
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </aside>
+
+    <!-- Right: Event Budget + Vendor Matches -->
+    <section class="workbench">
+      <div class="summary-bar">
+        <div>
+          <div class="stat-label">Celebration</div>
+          <div class="stat-val" id="stat-event" style="font-size:20px;">Party · 50 guests</div>
+        </div>
+        <div>
+          <div class="stat-label">Target Budget</div>
+          <div class="stat-val" id="stat-budget">$2,500</div>
+        </div>
+        <div>
+          <div class="stat-label">Selected Total</div>
+          <div class="stat-val" id="stat-total">$0</div>
+        </div>
+        <div>
+          <div class="stat-label">Est. Market Savings</div>
+          <div class="stat-val savings" id="stat-savings">$0</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="cat-pills"></div>
+        <div class="filter-pills">
+          <button class="pill active" data-sort="cheapest" type="button">Cheapest First</button>
+          <button class="pill" data-sort="rating" type="button">Top Rated</button>
+        </div>
+      </div>
+
+      <div class="vendor-grid" id="vendor-grid"></div>
+
+      <div class="party-cart">
+        <div>
+          <h3 id="cart-title">0 pros selected</h3>
+          <p id="cart-subtitle">Pick vendor matches or build a starting package, then carry your event and shop ideas into one plan.</p>
+        </div>
+        <div class="cart-actions"><button class="btn btn-outline" id="continue-plan" type="button">Continue to my plan →</button><button class="btn btn-gold" id="connect-btn" type="button">Connect with Matched Pros →</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="connect-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+      <h2 id="modal-heading">Your Matched Event Vendors</h2>
+      <p style="color:#4A6078;margin:0 0 14px;">Review your itemized pros below. Download the brief or send intros to lock in these rates.</p>
+      <pre id="modal-brief"></pre>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;">
+        <button class="btn btn-outline" id="close-modal" type="button">Keep Editing</button>
+        <button class="btn btn-primary" id="download-brief" type="button">Download Brief (.txt)</button>
+        <button class="btn btn-gold" id="send-intros" type="button">Request Availability</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="builder.js"></script>
+</body>
+</html>
